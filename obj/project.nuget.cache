@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "q8S7AARU9+4=",
+  "success": true,
+  "projectFilePath": "D:\\DotNetCyberSoft\\Buổi 23\\FormExcercise\\Form\\Form.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\huytr\\.nuget\\packages\\microsoft.aspnetcore.openapi\\9.0.11\\microsoft.aspnetcore.openapi.9.0.11.nupkg.sha512",
+    "C:\\Users\\huytr\\.nuget\\packages\\microsoft.openapi\\1.6.17\\microsoft.openapi.1.6.17.nupkg.sha512"
+  ],
+  "logs": []
+}

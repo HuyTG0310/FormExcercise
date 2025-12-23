@@ -1,0 +1,106 @@
+@page "/"
+@using Microsoft.AspNetCore.Components.Forms
+
+<PageTitle>Customer Contact Form</PageTitle>
+
+<div class="container">
+    <div class="row my-5 justify-content-center">
+        <div class="col-12 col-lg-6">
+            <div class="card shadow">
+                <div class="card-header text-center">
+                    <h4>Customer Contact Form</h4>
+                </div>
+
+                <div class="card-body">
+                    <EditForm Model="_model" OnValidSubmit="handleSubmit">
+                        <DataAnnotationsValidator />
+
+                        <div class="mb-3">
+                            <label class="form-label" for="fullname">Fullname</label>
+                            <InputText class="form-control" id="fullname" placeholder="Enter your full name"
+                                @bind-Value="_model.fullName" />
+                            <ValidationMessage For="() => _model.fullName" class="text-danger" />
+                        </div>
+
+
+                        <div class="mb-3">
+                            <label class="form-label" for="email">Email</label>
+                            <InputText class="form-control" id="email" placeholder="Enter your email"
+                                @bind-Value="_model.email" />
+                            <ValidationMessage For="() => _model.email" class="text-danger" />
+                        </div>
+
+
+                        <div class="mb-3">
+                            <label class="form-label" for="phoneNumber">Phone Number</label>
+                            <InputText class="form-control" id="phoneNumber" placeholder="Enter your phone number"
+                                @bind-Value="_model.phoneNumber" />
+                            <ValidationMessage For="() => _model.phoneNumber" class="text-danger" />
+                        </div>
+
+
+                        <div class="mb-3">
+                            <label class="form-label" for="address">Address</label>
+                            <InputText class="form-control" id="address" placeholder="Enter your address"
+                                @bind-Value="_model.address" />
+                            <ValidationMessage For="() => _model.address" class="text-danger" />
+                        </div>
+
+
+                        <div class="mb-3">
+                            <label class="form-label" for="message">Message</label>
+                            <InputTextArea class="form-control" id="message" rows="4"
+                                placeholder="Enter any additional information" @bind-Value="_model.message" />
+                            <ValidationMessage For="() => _model.message" class="text-danger" />
+                        </div>
+
+
+                        <div class="mb-3">
+                            <label class="form-label" for="service">Select Service</label>
+                            <InputSelect @bind-Value="_model.service" class="form-control" id="service">
+                                <option value="">Choose...</option>
+                                <option value="sv1">Service 1</option>
+                                <option value="sv2">Service 2</option>
+                                <option value="sv3">Service 3</option>
+                            </InputSelect>
+                            <ValidationMessage For="() => _model.service" class="text-danger" />
+                        </div>
+
+
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <label class="form-check-label" for="agree">I agree to the terms and conditions</label>
+                                <InputCheckbox class="form-check-input" type="checkbox" id="agree"
+                                    @bind-Value="_model.agree" />
+                                <ValidationMessage For="() => _model.agree" class="text-danger" />
+                            </div>
+                        </div>
+
+
+                        <div class="mb-3">
+                            <button class="btn btn-primary w-100" type="submit">Submit</button>
+                        </div>
+                    </EditForm>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+@code {
+    CustomerFormDTO _model = new();
+
+    string json = "";
+
+    public void handleSubmit()
+    {
+        json = JsonSerializer.Serialize(_model, new JsonSerializerOptions
+        {
+            WriteIndented = true
+        });
+        Console.WriteLine(@$"{json}");
+        _model = new();
+    }
+}
